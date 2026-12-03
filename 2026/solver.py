@@ -48,13 +48,16 @@ class AOCSolver(ABC):
         return self.solve_second_part(input)
 
     def solve(self, expected_answer_first_part, expected_answer_second_part=None):
-        
+        print(f"Day {self.day_number}\n")
         if self.solve_first_test(expected_answer_first_part):
             print("First test ok")
             print(f"First prod: {self.solve_first_prod()}")
             if self.solve_second_test(expected_answer_second_part):
                 print("Second test ok")
                 print(f"Second prod: {self.solve_second_prod()}")
+            else:
+                print("Second test failed")
         else:
             print("First test failed")
+        print("\n")
         
